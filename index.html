@@ -1,407 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maan's Christmas Countdown</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Canvas Confetti -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Poppins:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        kuromi: {
-                            night: '#070b19',
-                            midnight: '#0f172a',
-                            royal: '#1e1b4b',
-                            deepBlue: '#1e293b',
-                            ice: '#93c5fd',
-                            iceLight: '#dbeafe',
-                            lavender: '#c084fc',
-                            purple: '#a855f7',
-                            pink: '#f472b6',
-                            gold: '#fef08a'
-                        }
-                    },
-                    fontFamily: {
-                        heading: ['Cinzel', 'serif'],
-                        serif: ['Playfair Display', 'serif'],
-                        sans: ['Poppins', 'sans-serif'],
-                        cursive: ['Sacramento', 'cursive']
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#651d32" />
+  <title>A Special Day ♡</title>
+  <style>
+    :root {
+      --maroon: #651d32;
+      --maroon-dark: #421221;
+      --rose: #f1e5e8;
+      --cream: #faf8f6;
+      --ink: #4b1b2b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, #f3e5e9 0, transparent 28rem),
+        radial-gradient(circle at 90% 85%, #f4e8eb 0, transparent 25rem),
+        var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      overflow-x: hidden;
+    }
+    .page { width: min(920px, 92vw); margin: 0 auto; padding: 28px 0 80px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:24px; }
+    header h1 { margin:0; color:var(--maroon); font-size:clamp(1.35rem,4vw,2rem); letter-spacing:.02em; }
+    .tag { border:1px solid #e5cbd3; border-radius:999px; padding:8px 13px; color:var(--maroon); font: .78rem Arial,sans-serif; background:#fff9; }
+    .hero {
+      position:relative; overflow:hidden; isolation:isolate;
+      border-radius:28px; padding:clamp(25px,6vw,52px) 20px 34px;
+      background:var(--maroon); color:white; text-align:center;
+      box-shadow:0 22px 60px #54192b24;
+    }
+    .hero::before {
+      content:""; position:absolute; inset:-18px; z-index:-2;
+      background:linear-gradient(#4a1229a8,#651d32bd), url("her-photo.jpg") center 42%/cover no-repeat;
+      filter:blur(7px); transform:scale(1.06); opacity:.48;
+    }
+    .hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,#651d3280,#651d32e8); }
+    .puppy { font-family:Arial,sans-serif; font-size:2rem; letter-spacing:.35rem; margin-bottom:12px; animation:bob 2.5s ease-in-out infinite; }
+    @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+    .eyebrow { font: .78rem Arial,sans-serif; letter-spacing:.19em; text-transform:uppercase; color:#f4dce4; }
+    .hero h2 { margin:12px 0 8px; font-size:clamp(2rem,7vw,3.8rem); line-height:1.05; font-weight:normal; }
+    .subtitle { color:#f5dfe6; font-size:1rem; margin:0 auto 27px; max-width:520px; line-height:1.6; }
+    .countdown { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; max-width:560px; margin:0 auto; }
+    .timebox { background:#fff; color:var(--maroon); border-radius:15px; padding:15px 5px 12px; box-shadow:0 5px 18px #2b0b171c; }
+    .number { display:block; font:700 clamp(1.65rem,6vw,2.5rem)/1 Arial,sans-serif; font-variant-numeric:tabular-nums; }
+    .unit { display:block; margin-top:8px; font: .65rem Arial,sans-serif; letter-spacing:.12em; }
+    .footnote { margin:22px 0 0; color:#f5dfe6; font-size:.9rem; }
+    .decor { text-align:center; margin:25px 0 18px; color:var(--maroon); font:1.45rem Arial,sans-serif; letter-spacing:.6rem; }
+    .little-note { text-align:center; color:#8b5264; font: .85rem Arial,sans-serif; }
+    .paw { position:fixed; z-index:0; pointer-events:none; opacity:.12; color:var(--maroon); font:2rem Arial,sans-serif; animation:drift 13s linear infinite; }
+    .paw.p1{left:4%;top:24%;}.paw.p2{right:5%;top:56%;animation-delay:-5s}.paw.p3{left:12%;bottom:8%;animation-delay:-9s}
+    @keyframes drift { 0%{transform:translateY(20px) rotate(-15deg);opacity:0} 20%{opacity:.14} 80%{opacity:.14} 100%{transform:translateY(-100px) rotate(18deg);opacity:0} }
 
-    <style>
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #070b19;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e1b4b;
-            border-radius: 4px;
-        }
-
-        .glass-panel {
-            background: rgba(15, 23, 42, 0.75);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(147, 197, 253, 0.22);
-            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
-        }
-
-        .glass-card {
-            background: rgba(30, 27, 75, 0.6);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(192, 132, 252, 0.25);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
-        }
-
-        .glow-text-ice {
-            text-shadow: 0 0 12px rgba(147, 197, 253, 0.8), 0 0 24px rgba(59, 130, 246, 0.5);
-        }
-
-        .glow-box-blue {
-            box-shadow: 0 0 30px rgba(59, 130, 246, 0.3), inset 0 0 15px rgba(147, 197, 253, 0.15);
-        }
-
-        .time-card {
-            background: linear-gradient(145deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 27, 75, 0.85) 100%);
-            border: 1px solid rgba(147, 197, 253, 0.3);
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1), 0 8px 20px rgba(0,0,0,0.4);
-        }
-
-        .kuromi-pill {
-            background: rgba(88, 28, 135, 0.4);
-            border: 1px solid rgba(192, 132, 252, 0.35);
-        }
-    </style>
+    /* The sealed birthday note stays in the lower-right corner until Jan 8, 2027 in Dhaka. */
+    .wish-launch {
+      position:fixed; right:18px; bottom:18px; z-index:5;
+      display:flex; align-items:center; gap:9px;
+      border:1px solid #e4c5cf; border-radius:999px; padding:12px 16px;
+      color:white; background:var(--maroon); box-shadow:0 8px 28px #42122135;
+      font: .9rem Arial,sans-serif; cursor:pointer; transition:transform .2s,opacity .2s;
+    }
+    .wish-launch:hover { transform:translateY(-3px); }
+    .wish-launch:disabled { cursor:not-allowed; opacity:.92; }
+    .wish-launch .lock { font-size:1rem; }
+    .wish-panel {
+      position:fixed; right:18px; bottom:78px; z-index:6;
+      width:min(350px,calc(100vw - 36px)); max-height:75vh; overflow:auto;
+      padding:22px; border-radius:22px; background:#fffaf8; color:var(--ink);
+      border:1px solid #ead5dc; box-shadow:0 18px 55px #42122135;
+      transform:translateY(12px) scale(.98); opacity:0; pointer-events:none;
+      transition:opacity .25s,transform .25s;
+    }
+    .wish-panel.open { transform:translateY(0) scale(1); opacity:1; pointer-events:auto; }
+    .wish-panel h3 { margin:0 0 10px; color:var(--maroon); font-size:1.8rem; text-align:center; font-weight:normal; }
+    .wish-panel .heart { display:block; text-align:center; font:2.5rem Arial,sans-serif; margin:5px 0 15px; }
+    .wish-panel p { line-height:1.65; text-align:center; margin:10px 0; }
+    .wish-panel .signoff { color:#8b5264; font-size:.9rem; }
+    .close { display:block; margin:16px auto 0; border:0; border-radius:999px; background:var(--maroon); color:white; padding:9px 17px; cursor:pointer; }
+    .locked-message { display:none; position:fixed; right:18px; bottom:78px; z-index:6; width:min(300px,calc(100vw - 36px)); padding:16px; border-radius:16px; background:#fffaf8; border:1px solid #ead5dc; box-shadow:0 12px 35px #42122122; color:var(--maroon); font: .9rem/1.5 Arial,sans-serif; }
+    .locked-message.show { display:block; }
+    footer { text-align:center; margin-top:28px; color:#966b79; font: .78rem Arial,sans-serif; }
+    @media(max-width:420px) {
+      .page{padding-top:20px}
+      header{align-items:flex-start}
+      .tag{font-size:.68rem}
+      .countdown{gap:6px}
+      .timebox{padding:13px 2px 10px}
+      .unit{font-size:.57rem}
+      .wish-launch{right:12px;bottom:12px}
+      .wish-panel,.locked-message{right:12px;bottom:72px}
+    }
+  </style>
 </head>
-<body class="bg-kuromi-night text-slate-100 font-sans min-h-screen relative overflow-x-hidden select-none">
+<body>
+  <span class="paw p1" aria-hidden="true">🐾</span>
+  <span class="paw p2" aria-hidden="true">🐾</span>
+  <span class="paw p3" aria-hidden="true">🐾</span>
 
-    <audio id="bgAudio" loop src="music.mp3"></audio>
+  <main class="page">
+    <header>
+      <h1>A Special Day ♡</h1>
+      <span class="tag">Made with love</span>
+    </header>
 
-    <div class="fixed inset-0 z-0 pointer-events-none bg-center bg-cover bg-no-repeat"
-         style="background-image: linear-gradient(rgba(10, 12, 28, 0.86), rgba(10, 12, 28, 0.86)), url('maan.jpg'); background-position: center 34%; opacity: 0.22; filter: saturate(0.85) brightness(0.8);"></div>
+    <section class="hero" aria-label="Birthday countdown">
+      <div class="puppy" aria-hidden="true">🐶　🐾　🐶</div>
+      <div class="eyebrow">A little countdown for someone special</div>
+      <h2 id="headline">Something Beautiful<br>Is Coming...</h2>
+      <p class="subtitle" id="subtitle">Counting down to your special day</p>
 
-    <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+      <div class="countdown" id="countdown">
+        <div class="timebox"><span class="number" id="days">00</span><span class="unit">DAYS</span></div>
+        <div class="timebox"><span class="number" id="hours">00</span><span class="unit">HOURS</span></div>
+        <div class="timebox"><span class="number" id="minutes">00</span><span class="unit">MINS</span></div>
+        <div class="timebox"><span class="number" id="seconds">00</span><span class="unit">SECS</span></div>
+      </div>
+      <p class="footnote">♡ Every second brings us closer ♡</p>
+    </section>
 
-    <div class="relative z-10 flex flex-col min-h-screen justify-between items-center px-4 py-6 max-w-5xl mx-auto">
+    <div class="decor" aria-hidden="true">🐾　♡　🐾</div>
+    <p class="little-note">A few little paws are helping count down. 🐶</p>
+    <footer>Made especially for someone special ♡</footer>
+  </main>
 
-        <!-- HEADER SECTION -->
-        <header class="text-center my-3 w-full flex flex-col items-center">
-            
-            <div class="w-full flex justify-between items-center gap-3 mb-6 px-2 sm:px-6">
-                <div class="kuromi-pill rounded-full py-2 px-4 flex items-center space-x-2 text-xs sm:text-sm text-purple-200 backdrop-blur-md shadow-lg">
-                    <span>🖤</span>
-                    <span class="font-medium">Kuromi's Christmas Space</span>
-                    <span>🌙</span>
-                </div>
-                
-                <button id="musicToggleBtn" onclick="toggleMusic()" class="bg-indigo-950/50 hover:bg-indigo-900/60 border border-indigo-500/35 rounded-full py-2 px-4 flex items-center space-x-2 text-xs sm:text-sm text-indigo-200 backdrop-blur-md shadow-lg transition">
-                    <span>🎵</span>
-                    <span id="musicText" class="font-medium">Play "Mary, Did You Know?"</span>
-                </button>
-            </div>
+  <button class="wish-launch" id="wishButton" type="button" aria-expanded="false" aria-controls="wishPanel">
+    <span class="lock" id="buttonIcon">🔒</span>
+    <span id="buttonText">A little surprise awaits...</span>
+  </button>
 
-            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-blue-950/60 border border-blue-400/30 text-xs tracking-widest text-kuromi-ice uppercase mb-3 shadow-inner">
-                <i class="fa-solid fa-snowflake text-[10px] text-blue-300"></i> Christmas 2026 Countdown <i class="fa-solid fa-snowflake text-[10px] text-blue-300"></i>
-            </div>
+  <aside class="locked-message" id="lockedMessage" role="status">
+    There's something here, but it's not time yet. Come back when your birthday begins. ♡
+    <div style="text-align:right;margin-top:8px;font-size:.75rem;letter-spacing:.08em">LOCKED UNTIL BIRTHDAY</div>
+  </aside>
 
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-heading font-extrabold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-blue-100 via-kuromi-iceLight to-indigo-200 glow-text-ice mb-3">
-                Maan's Christmas Countdown
-            </h1>
+  <section class="wish-panel" id="wishPanel" aria-label="Birthday wish" aria-hidden="true">
+    <h3>Happy Birthday! ♡</h3>
+    <span class="heart" aria-hidden="true">❤️</span>
+    <p><em>“Some people make ordinary days feel a little more special...”</em></p>
+    <p>And today is all about celebrating one of those people.</p>
+    <p>May your days be filled with happiness, unexpected blessings, beautiful memories and all the little things that make you smile.</p>
+    <h3 style="font-size:1.25rem">You deserve a beautiful year ahead. ♡</h3>
+    <p class="signoff">With warmest wishes ♡</p>
+    <button class="close" id="closeWish" type="button">Close</button>
+  </section>
 
-            <p class="font-serif italic text-base sm:text-lg text-kuromi-iceLight/90 max-w-2xl mx-auto leading-relaxed">
-                "Counting down every quiet second until Christmas morning, wrapped in love with my dearest Maan."
-            </p>
-        </header>
+  <script>
+    // Midnight at the start of 8 January 2027 in Bangladesh (UTC+6).
+    // This is 2027-01-07 18:00:00 UTC.
+    const birthday = new Date("2027-01-07T18:00:00Z");
 
-        <!-- MAIN COUNTDOWN SECTION -->
-        <main class="w-full max-w-4xl my-4">
-            
-            <div id="countdownContainer" class="glass-panel rounded-3xl p-6 sm:p-10 glow-box-blue relative overflow-hidden transition-all duration-700">
-                
-                <div class="text-center mb-8">
-                    <h2 class="text-xs sm:text-sm font-semibold tracking-widest uppercase text-kuromi-ice/80 mb-1">
-                        ✨ TIME REMAINING UNTIL 🌙
-                    </h2>
-                    <p class="text-xl sm:text-2xl font-heading font-bold text-white tracking-wider flex items-center justify-center gap-2">
-                        <span>🎄</span> DECEMBER 25, 2026 • 00:00:00 AM <span>🎄</span>
-                    </p>
-                </div>
+    const $ = (id) => document.getElementById(id);
+    const wishButton = $("wishButton");
+    const wishPanel = $("wishPanel");
+    const lockedMessage = $("lockedMessage");
+    let unlocked = false;
 
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 text-center">
-                    <div class="time-card rounded-2xl p-4 sm:p-6 flex flex-col justify-center items-center">
-                        <span id="days" class="text-4xl sm:text-6xl font-heading font-extrabold text-white glow-text-ice">083</span>
-                        <span class="text-xs sm:text-sm font-medium tracking-wider uppercase text-kuromi-ice mt-2">DAYS</span>
-                    </div>
+    function updateCountdown() {
+      const now = new Date();
+      const distance = birthday.getTime() - now.getTime();
 
-                    <div class="time-card rounded-2xl p-4 sm:p-6 flex flex-col justify-center items-center">
-                        <span id="hours" class="text-4xl sm:text-6xl font-heading font-extrabold text-white glow-text-ice">23</span>
-                        <span class="text-xs sm:text-sm font-medium tracking-wider uppercase text-kuromi-ice mt-2">HOURS</span>
-                    </div>
+      if (distance <= 0) {
+        ["days", "hours", "minutes", "seconds"].forEach(id => $(id).textContent = "00");
+        $("headline").innerHTML = "Today Is<br>Your Special Day!";
+        $("subtitle").textContent = "The wait is over. It's time to celebrate you. ♡";
+        unlockWish();
+        return;
+      }
 
-                    <div class="time-card rounded-2xl p-4 sm:p-6 flex flex-col justify-center items-center">
-                        <span id="minutes" class="text-4xl sm:text-6xl font-heading font-extrabold text-white glow-text-ice">27</span>
-                        <span class="text-xs sm:text-sm font-medium tracking-wider uppercase text-kuromi-ice mt-2">MINUTES</span>
-                    </div>
+      const days = Math.floor(distance / 86400000);
+      const hours = Math.floor((distance % 86400000) / 3600000);
+      const minutes = Math.floor((distance % 3600000) / 60000);
+      const seconds = Math.floor((distance % 60000) / 1000);
 
-                    <div class="time-card rounded-2xl p-4 sm:p-6 flex flex-col justify-center items-center">
-                        <span id="seconds" class="text-4xl sm:text-6xl font-heading font-extrabold text-kuromi-iceLight glow-text-ice">09</span>
-                        <span class="text-xs sm:text-sm font-medium tracking-wider uppercase text-kuromi-ice mt-2">SECONDS</span>
-                    </div>
-                </div>
+      $("days").textContent = String(days).padStart(2, "0");
+      $("hours").textContent = String(hours).padStart(2, "0");
+      $("minutes").textContent = String(minutes).padStart(2, "0");
+      $("seconds").textContent = String(seconds).padStart(2, "0");
+    }
 
-                <div class="text-center mt-8 pt-6 border-t border-blue-500/20">
-                    <p id="subStatusText" class="text-xs sm:text-sm font-serif italic text-kuromi-iceLight">
-                        ✨ Exactly 83 days, 23 hrs, and 27 mins remaining for Maan! ✨
-                    </p>
-                </div>
-            </div>
+    function unlockWish() {
+      unlocked = true;
+      wishButton.disabled = false;
+      $("buttonIcon").textContent = "♡";
+      $("buttonText").textContent = "Open your birthday wish";
+      lockedMessage.classList.remove("show");
+    }
 
-        </main>
+    wishButton.addEventListener("click", () => {
+      if (!unlocked) {
+        lockedMessage.classList.toggle("show");
+        return;
+      }
+      const isOpen = wishPanel.classList.toggle("open");
+      wishPanel.setAttribute("aria-hidden", String(!isOpen));
+      wishButton.setAttribute("aria-expanded", String(isOpen));
+    });
 
-        <!-- BIBLE VERSE & SWEET NOTES SECTION -->
-        <section class="w-full max-w-4xl my-4 grid grid-cols-1 md:grid-cols-2 gap-6">
-            
-            <!-- Left Card: Love Messages (Only Sweet Quotes) -->
-            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden">
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-xs font-semibold tracking-widest text-pink-300 uppercase flex items-center gap-2">
-                        💖 LOVE MESSAGES FOR MAAN
-                    </span>
-                    <button onclick="nextLoveMessage()" class="text-[10px] bg-pink-950/80 hover:bg-pink-900 text-pink-200 border border-pink-400/30 px-2.5 py-1 rounded-full transition">
-                        Next Message ✨
-                    </button>
-                </div>
+    $("closeWish").addEventListener("click", () => {
+      wishPanel.classList.remove("open");
+      wishPanel.setAttribute("aria-hidden", "true");
+      wishButton.setAttribute("aria-expanded", "false");
+    });
 
-                <div class="my-auto py-2 min-h-[70px] flex items-center">
-                    <p id="dailyLoveNote" class="font-sans text-xs sm:text-sm text-slate-100/95 leading-relaxed italic transition-opacity duration-300">
-                        "Everything feels a little lighter and warmer when I'm with you."
-                    </p>
-                </div>
-
-                <div class="mt-6 pt-3 border-t border-purple-500/20 flex justify-between items-center">
-                    <span class="text-xs text-purple-300/80 italic">Written with all my heart</span>
-                    <button onclick="openLetterModal()" class="text-xs bg-purple-900/70 hover:bg-purple-800 text-white px-4 py-1.5 rounded-full border border-purple-400/40 transition flex items-center gap-2 shadow-lg">
-                        Read My Letter 💌
-                    </button>
-                </div>
-            </div>
-
-            <!-- Right Card: 82 Verses of Love & Faith -->
-            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden">
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-xs font-semibold tracking-widest text-amber-300 uppercase flex items-center gap-2">
-                        📖 82 VERSES OF LOVE & FAITH
-                    </span>
-                </div>
-
-                <blockquote class="my-auto py-2 min-h-[70px] flex items-center">
-                    <p id="bibleVerseText" class="font-serif italic text-xs sm:text-sm text-amber-100 leading-relaxed mb-2 whitespace-pre-line transition-opacity duration-300">
-                        "Let peace be the umpire in your heart. — Colossians 3:15"
-                    </p>
-                </blockquote>
-
-                <div class="mt-6 pt-3 border-t border-indigo-500/20 flex justify-center items-center">
-                    <button onclick="nextBibleVerse()" class="text-xs bg-amber-950/50 hover:bg-amber-900/70 text-amber-200 border border-amber-500/35 px-4 py-1.5 rounded-full transition-all backdrop-blur-md">
-                        ✨ Next Bible Verse
-                    </button>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- POPUP LETTER MODAL (Private Love Letter) -->
-        <div id="letterModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden transition-opacity duration-300 opacity-0">
-            <div class="glass-panel max-w-lg w-full rounded-3xl p-6 sm:p-8 shadow-2xl relative border border-kuromi-lavender/40 transform scale-95 transition-transform duration-300" id="letterContent">
-                
-                <button onclick="closeLetterModal()" class="absolute top-4 right-4 text-kuromi-iceLight hover:text-white text-xl w-8 h-8 rounded-full bg-slate-900/60 flex items-center justify-center border border-slate-700/50">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-
-                <div class="text-center mb-6">
-                    <div class="inline-flex p-3 bg-indigo-900/60 rounded-full border border-kuromi-lavender/40 mb-2 shadow-inner">
-                        <i class="fa-solid fa-envelope text-2xl text-kuromi-lavender"></i>
-                    </div>
-                    <h3 class="text-2xl font-heading font-bold text-white">Kuromi's Confidential Love Letter</h3>
-                    <p class="text-xs text-kuromi-ice uppercase tracking-widest mt-1">For My Dearest Maan</p>
-                </div>
-
-                <div class="font-serif text-slate-200 text-sm sm:text-base leading-relaxed space-y-4 max-h-[60vh] overflow-y-auto pr-2">
-                    <p>My Dearest Maan,</p>
-                    <p>
-                        With Kuromi’s cheeky, devoted spirit and the quiet beauty of a starry winter night, I want to remind you how deeply and truly you are loved. Like the moon that softly lights up the darkest sky, your presence fills my world with warmth and peace.
-                    </p>
-                    <p>
-                        Every single second counting down to Christmas morning with you is a gift I hold close to my heart.
-                    </p>
-                    <p class="text-right font-cursive text-2xl text-kuromi-gold pt-2">
-                        Forever & Always Yours 🖤✨
-                    </p>
-                </div>
-
-                <div class="mt-6 text-center">
-                    <button onclick="closeLetterModal()" class="px-6 py-2 bg-indigo-950/80 hover:bg-indigo-900 text-kuromi-iceLight border border-indigo-500/30 rounded-full text-xs font-semibold tracking-wider uppercase transition">
-                        Close Letter
-                    </button>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- FOOTER -->
-        <footer class="text-center mt-12 pt-6 border-t border-slate-800/80 w-full space-y-1">
-            <p class="text-sm font-medium text-slate-200">
-                Crafted with endless love for <span class="font-bold text-white">Maan</span> <span class="text-blue-500">💙</span>
-            </p>
-            <p class="text-xs text-slate-400/80">
-                Christmas 2026 • Real-Time Countdown & Dedicated Love Space
-            </p>
-        </footer>
-
-    </div>
-
-    <!-- SCRIPT SECTION -->
-    <script>
-        const audio = document.getElementById('bgAudio');
-        const musicText = document.getElementById('musicText');
-
-        function toggleMusic() {
-            if (audio.paused) {
-                audio.play();
-                musicText.innerText = 'Pause "Mary, Did You Know?"';
-            } else {
-                audio.pause();
-                musicText.innerText = 'Play "Mary, Did You Know?"';
-            }
-        }
-
-        const targetDate = new Date('December 25, 2026 00:00:00').getTime();
-
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const difference = targetDate - now;
-
-            if (difference > 0) {
-                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-
-                document.getElementById('days').innerText = String(days).padStart(3, '0');
-                document.getElementById('hours').innerText = String(hours).padStart(2, '0');
-                document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
-                document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
-
-                document.getElementById('subStatusText').innerText = `✨ Exactly ${days} days, ${hours} hrs, and ${minutes} mins remaining for Maan! ✨`;
-            }
-        }
-
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
-
-        // Separate Love Messages Array
-        const loveMessages = [
-            "\"Everything feels a little lighter and warmer when I'm with you.\"",
-            "\"My dearest Maan, just like your name means 'Moon', you bring a calm, celestial light into my world every single day.\"",
-            "\"I cherish every single moment leading up to Christmas with you.\"",
-            "\"You are my favorite thought in every quiet moment.\""
-        ];
-
-        let loveMsgIndex = 0;
-
-        function nextLoveMessage() {
-            loveMsgIndex = (loveMsgIndex + 1) % loveMessages.length;
-            document.getElementById('dailyLoveNote').innerText = loveMessages[loveMsgIndex];
-        }
-
-        const bibleVerses = [
-            "Let peace be the umpire in your heart. — Colossians 3:15",
-            "Love is patient, love is kind. It does not envy, it does not boast. — 1 Corinthians 13:4",
-            "Above all, love each other deeply, for love covers over a multitude of sins. — 1 Peter 4:8",
-            "Do everything in love. — 1 Corinthians 16:14"
-        ];
-
-        let verseIndex = 0;
-
-        function nextBibleVerse() {
-            verseIndex = (verseIndex + 1) % bibleVerses.length;
-            document.getElementById('bibleVerseText').innerText = bibleVerses[verseIndex];
-        }
-
-        function openLetterModal() {
-            const modal = document.getElementById('letterModal');
-            const content = document.getElementById('letterContent');
-            modal.classList.remove('hidden');
-            setTimeout(() => {
-                modal.classList.remove('opacity-0');
-                content.classList.remove('scale-95');
-                content.classList.add('scale-100');
-            }, 10);
-        }
-
-        function closeLetterModal() {
-            const modal = document.getElementById('letterModal');
-            const content = document.getElementById('letterContent');
-            modal.classList.add('opacity-0');
-            content.classList.remove('scale-100');
-            content.classList.add('scale-95');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-            }, 300);
-        }
-
-        const canvas = document.getElementById('snowCanvas');
-        const ctx = canvas.getContext('2d');
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        const flakes = Array.from({ length: 65 }, () => ({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            radius: Math.random() * 2 + 1,
-            speed: Math.random() * 0.8 + 0.4,
-            opacity: Math.random() * 0.5 + 0.3
-        }));
-
-        function drawSnow() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            flakes.forEach(f => {
-                ctx.beginPath();
-                ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
-                ctx.fill();
-
-                f.y += f.speed;
-                if (f.y > canvas.height) {
-                    f.y = 0;
-                    f.x = Math.random() * canvas.width;
-                }
-            });
-            requestAnimationFrame(drawSnow);
-        }
-        drawSnow();
-    </script>
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
 </body>
 </html>
